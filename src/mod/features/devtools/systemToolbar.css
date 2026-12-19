@@ -1,7 +1,9 @@
-div[class*="TitleBar_root__"],
-div[class*="NavbarDesktop_logoWrapper__"],
-div[class*="NavbarDesktop_subTitle__"] {
+div[class*="TitleBar_root__"] {
   display: none !important;
+}
+
+[class*="NavbarDesktop_collapseButton__"] {
+  opacity: 1;
 }
 * {
   --ym-spacer-size-xxxl: 1rem !important;

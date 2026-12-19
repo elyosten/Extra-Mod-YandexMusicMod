@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -59,7 +60,11 @@ function verifyClient(stage) {
 }
 
 const stage = fs.mkdtempSync(path.join(base, "package-"));
-const output = path.join(root, "release", "Extra-Mod-" + project.version + "-win-x64");
+const release = path.join(root, "release");
+fs.mkdirSync(release, { recursive: true });
+const name = "Extra-Mod-" + project.version + "-win-x64";
+const output = fs.mkdtempSync(path.join(release, name + "-"));
+const ready = path.join(release, "current.txt");
 const resources = path.join(output, "resources");
 try {
   for (const item of ["app", "index.js", "preload.js"]) {
@@ -86,10 +91,19 @@ try {
   });
   fs.copyFileSync(path.join(electron, "electron.exe"), path.join(output, "Extra Mod.exe"));
   fs.cpSync(path.join(mod, "assets"), path.join(resources, "assets"), { recursive: true, filter: () => true });
+  for (const ext of ["ico","png"]) {
+    const source = path.join(root, "extra-mod." + ext);
+    for (const dir of [mod, resources]) fs.copyFileSync(source, path.join(dir, "assets", "icon." + ext));
+  }
   await asar.createPackageWithOptions(stage, path.join(resources, "app.asar"), { unpack: "*.exe" });
   if (!fs.existsSync(path.join(resources, "app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg.exe"))) {
     throw new Error("Missing unpacked ffmpeg.exe");
   }
+  execFileSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command",
+    fs.readFileSync(path.join(root, "scripts/set-icon.ps1"), "utf8")], { cwd: output, stdio: "inherit" });
+  const pointer = ready + "." + process.pid;
+  fs.writeFileSync(pointer, path.basename(output) + "\r\n");
+  fs.renameSync(pointer, ready);
   console.log("Ready to run:", path.join(output, "Extra Mod.exe"));
 } finally {
   fs.rmSync(stage, { recursive: true, force: true });

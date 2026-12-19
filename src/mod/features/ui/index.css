@@ -121,7 +121,48 @@
   }
 }
 
-aside[class*="Navbar_root_collapsed"] span.trigger-text {
+/* Sweep the button background without tinting the icon or label. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #mod-sheet-container > [data-slot="sheet-trigger"]:hover {
+    background-image: linear-gradient(
+      112deg,
+      transparent 40%,
+      rgb(255 200 93 / 24%) 46%,
+      rgb(255 244 213 / 45%) 50%,
+      rgb(223 170 255 / 28%) 54%,
+      transparent 60%
+    );
+    background-repeat: no-repeat;
+    background-size: 250% 100%;
+    background-clip: padding-box;
+    animation: extra-mod-trigger-shine 750ms ease-in-out both;
+  }
+
+  @keyframes extra-mod-trigger-shine {
+    from {
+      background-position: 100% 50%;
+    }
+    to {
+      background-position: 0% 50%;
+    }
+  }
+}
+
+
+aside[class*="Navbar_root_collapsed"] #mod-sheet-container > [data-slot="sheet-trigger"] {
+  box-sizing: border-box;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+}
+
+aside[class*="Navbar_root_collapsed"] #mod-sheet-container > [data-slot="sheet-trigger"] > div:first-child {
+  transform: translateX(4px);
+}
+
+aside[class*="Navbar_root_collapsed"] #mod-sheet-container .trigger-text {
   display: none;
 }
 

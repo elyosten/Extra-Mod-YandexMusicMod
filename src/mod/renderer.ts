@@ -6,7 +6,10 @@ initFetchInterceptor();
 import { sleepTimer } from "./features/sleep-timer";
 import { hotkeys } from "./features/hotkeys";
 
-for (const module of [sleepTimer, hotkeys]) {
+import { bookmarks } from "./features/bookmarks";
+import { cleaner, wheelVolume, trackTitle } from "./features/player-tools";
+
+for (const module of [sleepTimer, hotkeys, cleaner, wheelVolume, bookmarks, trackTitle]) {
   void module.init(window.yandexMusicMod);
 }
 

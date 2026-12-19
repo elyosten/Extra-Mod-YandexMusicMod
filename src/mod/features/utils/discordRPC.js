@@ -1,7 +1,7 @@
 const { BrowserWindow } = require("electron");
 const { Client } = require("@xhayper/discord-rpc");
 
-const CLIENT_ID = "1283109459463377011";
+const CLIENT_ID = "1583732186220335137";
 const ACTIVITY_COOLDOWN = 10 * 1000;
 
 let lastActivityChanged = Date.now();

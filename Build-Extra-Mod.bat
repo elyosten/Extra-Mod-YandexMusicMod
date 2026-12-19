@@ -1,9 +1,11 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-title Extra Mod 0.1.0 - Windows x64
+title Extra Mod 0.2.0 - Windows x64
 pushd "%~dp0" || exit /b 1
 set "PATH=%CD%\.build-tools\bin;%CD%\.build-tools\node-v22.19.0-win-x64;%USERPROFILE%\.bun\bin;%PATH%"
-echo [1/4] Checking build tools for Extra Mod 0.1.0...
+set "npm_config_cache=%CD%\.build-tools\npm-cache"
+set "ELECTRON_BUILDER_CACHE=%CD%\.build-tools\eb-cache"
+echo [1/4] Checking build tools for Extra Mod 0.2.0...
 if not exist ".build-tools\bin" mkdir ".build-tools\bin"
 if not exist ".build-tools\bin" goto failed
 where bun.exe >nul 2>&1
@@ -22,9 +24,9 @@ bun install || goto failed
 echo [3/4] Building Extra Mod from the stable Windows client...
 bun run start || goto failed
 echo [4/4] Checking installer...
-if not exist "release\Extra-Mod-Setup-0.1.0.exe" goto failed
+if not exist "release\Extra-Mod-Setup-0.2.0.exe" goto failed
 echo.
-echo SUCCESS: "%CD%\release\Extra-Mod-Setup-0.1.0.exe"
+echo SUCCESS: "%CD%\release\Extra-Mod-Setup-0.2.0.exe"
 start "" explorer.exe "%CD%\release"
 popd
 pause
@@ -47,7 +49,7 @@ exit /b %errorlevel%
 :failed
 echo.
 echo BUILD FAILED. See the error above.
-if exist "release\Extra-Mod-0.1.0-win-x64\resources\app.asar" echo If the log says Ready to run, open "release\Extra-Mod-0.1.0-win-x64\Extra Mod.exe".
+if exist "release\current.txt" echo Use Start-Extra-Mod.bat to launch the last complete portable build.
 echo The installer was not updated successfully.
 popd
 pause

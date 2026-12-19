@@ -165,7 +165,7 @@ export async function processBuild(build: AppBuild) {
     win: {
       icon: "assets/icon.ico",
       target: "nsis",
-      artifactName: "Extra-Mod-Setup-0.1.0.exe",
+      artifactName: "Extra-Mod-Setup-0.2.0.exe",
     },
     mac: {
       icon: "assets/icon.icns",
@@ -457,9 +457,10 @@ export async function processBuild(build: AppBuild) {
 
   if (process.platform === "win32") {
     // The client ships private runtime packages that cannot be installed from npm.
-    const unpacked = path.join(__projectRoot, "release", "Extra-Mod-" + rootPackageJsonContents.version + "-win-x64");
     execFileSync("node.exe", ["scripts/prepare-windows.mjs", build.version], { cwd: __projectRoot, stdio: "inherit" });
-    const packageDir = path.relative(buildModdedDir, unpacked);
+    const folder = fs.readFileSync(path.join(__projectRoot, "release/current.txt"), "utf8").trim();
+    if (!/^Extra-Mod-[0-9.]+-win-x64-[a-zA-Z0-9]+$/.test(folder)) throw new Error("Invalid build folder");
+    const packageDir = path.relative(buildModdedDir, path.join(__projectRoot, "release", folder));
     execFileSync(
       "cmd.exe",
       ["/d", "/c", "npx.cmd", "--yes", "electron-builder@26.0.12", "--prepackaged", packageDir,

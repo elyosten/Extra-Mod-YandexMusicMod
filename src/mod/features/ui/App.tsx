@@ -1,3 +1,4 @@
+import { NowPlaying } from "./components/player-tools";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { ExtraModules } from "./components/extra-modules";
 
@@ -91,14 +92,17 @@ export default function App() {
 
   const sheetTrigger = (
     <>
-      <SheetTrigger className="flex w-full items-center justify-center gap-2.5 rounded-full border-2 border-[var(--ym-outline-color-primary-disabled)] p-[5px] text-[var(--ym-controls-color-primary-text-enabled_variant)] transition-colors duration-100 ease-in-out hover:bg-[var(--ym-surface-color-primary-enabled-list)] px-6">
+      <SheetTrigger
+        aria-label="Extra Mod"
+        className="flex w-full items-center justify-center gap-2.5 rounded-full border-2 border-[var(--ym-outline-color-primary-disabled)] p-[5px] text-[var(--ym-controls-color-primary-text-enabled_variant)] transition-colors duration-100 ease-in-out hover:bg-[var(--ym-surface-color-primary-enabled-list)] px-6"
+      >
         <div
           className="h-[25px] w-[25px] bg-contain bg-no-repeat"
           style={{
             backgroundImage: `url(${logo})`,
           }}
         ></div>
-        <span className="trigger-text hidden lg:inline">Extra Mod</span>
+        <span className="trigger-text whitespace-nowrap">Extra Mod</span>
         <Toaster position="bottom-right" />
       </SheetTrigger>
 
@@ -158,6 +162,7 @@ export default function App() {
             {/* Проверка IP адреса на геолокацию, отключил за ненадобностью */}
             {/* {devtoolsEnabled && <IPChecker />} */}
 
+            <NowPlaying />
             <ExtraModules />
             <Downloader />
             <NewYearSnowfall />
